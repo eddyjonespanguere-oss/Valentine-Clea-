@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Pour Cléa 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #fff;
+            text-align: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 20px;
+            max-width: 350px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            animation: fadeIn 1.2s ease;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        button {
+            border: none;
+            padding: 12px 20px;
+            font-size: 1em;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .yes {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        .yes:hover {
+            background: #ff1f4c;
+            transform: scale(1.1);
+        }
+
+        .no {
+            background: #ffffffaa;
+            color: #ff4d6d;
+            position: relative;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <img src="photo.jpg" alt="Nous deux 💕">
+    <h1>Cléa 💖</h1>
+    <p>
+        Depuis que tu es dans ma vie,  
+        chaque jour est plus beau.  
+        <br><br>
+        Est-ce que tu voudrais être  
+        <strong>ma Valentine 💌</strong> ?
+    </p>
+
+    <div class="buttons">
+        <button class="yes" onclick="oui()">Oui 💘</button>
+        <button class="no" onmouseover="fuis(this)">Non 😳</button>
+    </div>
+</div>
+
+<script>
+    function oui() {
+        document.body.innerHTML = `
+            <div style="
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                height:100vh;
+                text-align:center;
+                font-family:Arial;
+                background:linear-gradient(135deg,#ff4d6d,#ff9a9e);
+                color:white;
+            ">
+                <div>
+                    <h1>💖💖💖</h1>
+                    <h2>Joyeuse Saint-Valentin Cléa 💕</h2>
+                    <p>Je suis trop heureux 🥰</p>
+                </div>
+            </div>
+        `;
+    }
+
+    function fuis(btn) {
+        const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+        btn.style.position = "absolute";
+        btn.style.left = x + "px";
+        btn.style.top = y + "px";
+    }
+</script>
+
+</body>
+</html>
